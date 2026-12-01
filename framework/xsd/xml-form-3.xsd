@@ -1313,6 +1313,13 @@ along with this software (see the LICENSE.md file). If not, see
         <xs:attribute name="parameter" type="xs:string">
             <xs:annotation><xs:documentation>If specified used as the parameter to pass instead of the field name.</xs:documentation></xs:annotation>
         </xs:attribute>
+        <xs:attribute name="empty-text" type="xs:string">
+            <xs:annotation><xs:documentation>SSS (#1384): for a drop-down's dynamic-options, the text the open drop-down shows
+                while THIS field is empty and there are no options, in place of "No results found" (for example "Pick Grower
+                first"). The first empty depends-on field that has a text wins. A depends-on without one uses the
+                dynamic-options depends-empty-text when that is set, else it never changes the text (an optional parent that
+                only narrows the list). Expanded as a string with the screen context. Only for the Vue (vuet) renderer.</xs:documentation></xs:annotation>
+        </xs:attribute>
     </xs:complexType></xs:element>
 
     <xs:element name="math-line" substitutionGroup="SubFields"><xs:complexType>
