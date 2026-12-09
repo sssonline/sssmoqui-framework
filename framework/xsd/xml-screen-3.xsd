@@ -866,8 +866,9 @@ along with this software (see the LICENSE.md file). If not, see
         <xs:attribute name="condition" type="xs:string"/>
         <xs:attribute name="type" type="color-context" default="primary"/>
         <xs:attribute name="icon" type="xs:string"><xs:annotation><xs:documentation>Icon class for the dialog's
-            button. When absent a default icon is used (fa fa-external-link). An explicitly EMPTY value
-            (icon="") renders the button with no icon at all.</xs:documentation></xs:annotation></xs:attribute>
+            button. When absent a default icon is used: fa fa-external-link in the vuet render mode, fa fa-share in
+            the html render mode. An explicitly EMPTY value (icon="", or only spaces) renders the button text
+            alone, with no icon element, in both modes.</xs:documentation></xs:annotation></xs:attribute>
         <xs:attribute name="tooltip" type="xs:string"><xs:annotation><xs:documentation>Hover tooltip for the
             dialog's button, also used as the button's accessible name (aria-label) - needed for an icon-only
             button (button-text=" "). The button's data-toggle is taken by the modal, so it renders the
@@ -892,8 +893,9 @@ along with this software (see the LICENSE.md file). If not, see
         <xs:attribute name="condition" type="xs:string"/>
         <xs:attribute name="type" type="color-context" default="primary"/>
         <xs:attribute name="icon" type="xs:string"><xs:annotation><xs:documentation>Icon class for the dialog's
-            button. When absent a default icon is used (glyphicon glyphicon-share). An explicitly EMPTY value
-            (icon="") renders the button with no icon at all.</xs:documentation></xs:annotation></xs:attribute>
+            button. When absent a default icon is used: glyphicon glyphicon-share in the vuet render mode, fa fa-share in
+            the html render mode. An explicitly EMPTY value (icon="", or only spaces) renders the button text
+            alone, with no icon element, in both modes.</xs:documentation></xs:annotation></xs:attribute>
     </xs:complexType></xs:element>
     <xs:element name="dynamic-container" substitutionGroup="StandaloneFields"><xs:annotation>
         <xs:documentation>Container contents are immediately loaded from the server at the given

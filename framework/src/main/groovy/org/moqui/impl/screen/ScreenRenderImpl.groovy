@@ -901,6 +901,14 @@ class ScreenRenderImpl implements ScreenRender {
                         screenPathDefListSize > 2) {
                     // special case for render modes that are always standalone: run pre-actions for all screens in path except first 2 (generally webroot, apps)
                     preActionStartIndex = 2
+                } else if (screenUrlInfo.targetScreenRenderMode == null && screenUrlInfo.lastStandalone > 0 &&
+                        ("csv".equals(renderMode) || "text".equals(renderMode)) && screenPathDefListSize > 2) {
+                    // CSV and fixed-width Text export by parameter (?renderMode=csv|text&lastStandalone=true, the form-list
+                    // CSV button and the Text export form) run the same parent pre-actions as the screen's own .vuet render,
+                    // so entity filter values set there (e.g. the active/user org of aspen.xml) limit the export exactly like
+                    // the grid (card #1392). Deliberately csv and text only: /fop xsl-fo prints, json/xlsx and every other
+                    // render mode keep the original behavior.
+                    preActionStartIndex = Math.min(2, screenUrlInfo.renderPathDifference)
                 } else {
                     // run pre-actions for just the screens that will be rendered
                     preActionStartIndex = screenUrlInfo.renderPathDifference
