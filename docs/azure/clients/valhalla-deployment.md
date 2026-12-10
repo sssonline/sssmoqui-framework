@@ -9,6 +9,7 @@ Every command and portal step of the actual install is in `valhalla-install-log.
 |---|---|---|---|
 | D1 | DB engine | **PostgreSQL 18** (Azure GA; local Docker `postgres:18` via `cleanPostgres.sh`) | Decided (upstream Moqui lean, closer to DB2) |
 | D2 | DB hosting | Azure Database for PostgreSQL Flexible Server, **Burstable B2s** to start; General Purpose D2ds only if CPU credits run low | Firm (start small, scale on evidence, guide §2) |
+| D2a | Burstable hardware change | Azure notice 2026-12-10 (Service Health advisory **MY2T-4L0**): Burstable Bv1 servers (our B2s) move to the new **Basv2** hardware starting **January 2027**, done by Microsoft; SKU name and possibly price change. No action needed now. When Azure posts the schedule: check the new SKU and monthly price against the $175 budget, expect a restart/short outage (ask for it in the Sunday 02:00 PT window), re-check the `pg-cpu-credits-low` alert threshold for the new SKU, and update D2, the cost estimate and INSTALL.md phase 4. Possibly related to the `SkuNotAvailable` Burstable restore failures of 2026-11-03 (new Bv1 capacity being wound down); re-try a Burstable/Basv2 restore after the move | Watching |
 | D3 | Go-live data | GL balances + opening balances | **Unsure.** Confirm with client whether open AR/AP/inventory come over |
 | D4 | Exposure | Public internet + TLS | Firm |
 | D5 | Volume | ~10 users, < 50 orders/day | Firm |

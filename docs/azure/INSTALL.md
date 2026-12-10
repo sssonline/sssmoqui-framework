@@ -562,7 +562,7 @@ No VM backup (decided for Valhalla): the VM is rebuilt from the runbook and a re
   ```bash
   az postgres flexible-server restore -g <rg> -n <new-server> --source-server <server> --tier GeneralPurpose --sku-name Standard_D2ds_v5 --zone 1 --vnet <vnet> --subnet snet-db --private-dns-zone <server>.private.postgres.database.azure.com --geo-redundant-backup Disabled
   ```
-  Not yet proven end to end. Alternatively ask Microsoft support to allow Burstable for the subscription and region. A failed attempt can leave a stale entry in All resources / Resource visualizer; `az resource list` is authoritative.
+  Not yet proven end to end. Likely related: Azure announced (2026-12-10, advisory MY2T-4L0) that Burstable Bv1 is being replaced by **Basv2**, with existing servers moved from January 2027 and new Burstable servers on Basv2 "as early as 2027". For a new client, pick the Basv2 Burstable size if the portal offers it. Alternatively ask Microsoft support to allow Burstable for the subscription and region. A failed attempt can leave a stale entry in All resources / Resource visualizer; `az resource list` is authoritative.
 - Restore drill before go-live: portal → Postgres → **Restore** to a new server at a point in time → point a copy of `aspen.env` at it → start Aspen → log in, open an attachment → delete the test server. Also restore one `pg_dump` file with `pg_restore` into a scratch database.
 
 ---
