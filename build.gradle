@@ -502,7 +502,7 @@ task run(type: JavaExec) {
 }
 task runProduction(type: JavaExec) {
     dependsOn checkRuntime, allBuildTasks, cleanTempDir
-    workingDir = '.'; jvmArgs = ['-Xms1024M', '-XX:+UseG1GC', '-Djava.awt.headless=true']
+    workingDir = '.'; jvmArgs = ['-XX:-OmitStackTraceInFastThrow', '-Xms1024M', '-XX:+UseG1GC', '-Djava.awt.headless=true']
     systemProperties = ['moqui.conf':moquiConfProduction, 'moqui.runtime':moquiRuntime]
     def argList = [warName]
     if (project.properties.containsKey('conf')) argList.add("conf=${conf}")

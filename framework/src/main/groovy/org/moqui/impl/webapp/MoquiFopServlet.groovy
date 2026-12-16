@@ -85,6 +85,7 @@ class MoquiFopServlet extends HttpServlet {
 
             // the document's own data step refused (a user-facing message, not a crash): show it on a plain page
             if (ec.message.hasError()) {
+                logger.warn("Document refused for ${request.getPathInfo()}: ${ec.message.errorsString}")
                 sendDocumentRefused(response, ec.message.getErrors())
                 return
             }
@@ -131,7 +132,9 @@ class MoquiFopServlet extends HttpServlet {
             logger.warn((String) "Web Resource Not Found: " + e.message)
             response.sendError(HttpServletResponse.SC_NOT_FOUND, e.message)
         } catch (Throwable t) {
-            logger.error("Error transforming XSL-FO content:\n${xslFoText}", t)
+            // SSS #1447: the page and the cause come first, on their own; the XSL-FO text can run to thousands of lines
+            logger.error("Error producing document for ${request.getPathInfo()}: ${t.toString()}${t.cause != null ? ', caused by ' + t.cause.toString() : ''}", t)
+            logger.error("XSL-FO content for ${request.getPathInfo()}:\n${xslFoText}")
             if (ec.message.hasError()) {
                 String errorsString = ec.message.errorsString
                 logger.error(errorsString, t)

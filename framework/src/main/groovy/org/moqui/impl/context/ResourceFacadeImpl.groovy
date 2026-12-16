@@ -600,7 +600,10 @@ class ResourceFacadeImpl implements ResourceFacade {
         Transformer transformer = xsltSrc == null ? factory.newTransformer() : factory.newTransformer(xsltSrc)
         transformer.setURIResolver(new LocalResolver(ecfi, transformer.getURIResolver()))
 
-        final org.xml.sax.ContentHandler contentHandler = xslFoHandlerFactory.getInstance(out, contentType)
+        // SSS #1447: an error setting up the handler names the step, like an error in the transform below
+        org.xml.sax.ContentHandler contentHandler
+        try { contentHandler = xslFoHandlerFactory.getInstance(out, contentType) }
+        catch (Throwable t) { throw new BaseArtifactException("Error getting XSL-FO handler for ${contentType}", t) }
 
         // There's a ThreadLocal memory leak in XALANJ, reported in 2005 but still not fixed in 2016
         // The memory it prevent GC depend on the fo file size and the thread pool size. So use a separate thread to workaround.

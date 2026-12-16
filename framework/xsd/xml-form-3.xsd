@@ -1034,6 +1034,18 @@ along with this software (see the LICENSE.md file). If not, see
             <xs:annotation><xs:documentation>If true submit the form when an option is selected (qvt only as of 2022-02-23)</xs:documentation></xs:annotation>
         </xs:attribute>
         <xs:attribute name="current-description" type="xs:string"/>
+        <xs:attribute name="disable-unlisted-current" type="boolean-expandable" default="false">
+            <xs:annotation><xs:documentation>If true a current value that is not in the options list is shown, with its
+                current-description, as a disabled option: the user sees it but can't pick it again, and it is not submitted
+                with the form, so saving other fields leaves the stored value as it is. By default an unlisted current
+                value is added to the list as an ordinary option. Single-select only. Supported in the vuet render macro.
+                (Project extension.)</xs:documentation></xs:annotation>
+        </xs:attribute>
+        <xs:attribute name="placeholder" type="xs:string">
+            <xs:annotation><xs:documentation>Text shown in the closed drop-down while no value is picked, expanded against
+                context (so it can be conditional; empty means no placeholder). Picking the empty option brings it back.
+                Never submitted. Single-select only. Supported in the vuet render macro. (Project extension.)</xs:documentation></xs:annotation>
+        </xs:attribute>
         <xs:attribute name="combo-box" type="boolean-expandable" default="false">
             <xs:annotation><xs:documentation>If true (vuet/qvt only) allow the user to type a free-form value in addition to picking
                 from the options list. The typed value is submitted as the field value.</xs:documentation></xs:annotation>
