@@ -896,6 +896,11 @@ along with this software (see the LICENSE.md file). If not, see
             button. When absent a default icon is used: glyphicon glyphicon-share in the vuet render mode, fa fa-share in
             the html render mode. An explicitly EMPTY value (icon="", or only spaces) renders the button text
             alone, with no icon element, in both modes.</xs:documentation></xs:annotation></xs:attribute>
+        <xs:attribute name="tooltip" type="xs:string"><xs:annotation><xs:documentation>Hover tooltip for the
+            dialog's button, also used as the button's accessible name (aria-label) - needed for an icon-only
+            button (button-text=""). As on container-dialog: the button's data-toggle is taken by the modal, so it
+            renders the data-tooltip marker the app-wide delegated tooltip init picks up. Supported in the vuet
+            render mode only.</xs:documentation></xs:annotation></xs:attribute>
     </xs:complexType></xs:element>
     <xs:element name="dynamic-container" substitutionGroup="StandaloneFields"><xs:annotation>
         <xs:documentation>Container contents are immediately loaded from the server at the given
