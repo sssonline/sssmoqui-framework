@@ -189,6 +189,7 @@ public class StringUtilities {
             }
             if (Character.isLowerCase(firstChar)) part = Character.toUpperCase(firstChar) + part.substring(1);
             if (part.equalsIgnoreCase("id")) part = "ID";
+            if (part.equals("Thru")) part = "Through"; // sssonline local patch (#1114): people see "Through"
 
             if (part.equals(lastPart)) continue;
             lastPart = part;
