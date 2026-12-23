@@ -1106,7 +1106,11 @@ along with this software (see the LICENSE.md file). If not, see
             If there is a message here it will show in a confirmation box when the button is clicked on.
         </xs:documentation></xs:annotation></xs:attribute>
         <xs:attribute name="type" type="color-context" default="primary"/>
-        <xs:attribute name="icon" type="xs:string"/>
+        <xs:attribute name="icon" type="xs:string"><xs:annotation><xs:documentation>
+            Icon class for the button. When absent the theme's icon for the button text is used, if it has one. In the
+            vuet render mode an explicitly EMPTY value (icon="") renders no icon, and the ${} syntax can insert values
+            from the context.
+        </xs:documentation></xs:annotation></xs:attribute>
         <xs:attribute name="style" type="xs:string"/>
     </xs:complexType></xs:element>
     <xs:element name="text-line" substitutionGroup="SubFields"><xs:complexType>

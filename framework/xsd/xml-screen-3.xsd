@@ -868,7 +868,8 @@ along with this software (see the LICENSE.md file). If not, see
         <xs:attribute name="icon" type="xs:string"><xs:annotation><xs:documentation>Icon class for the dialog's
             button. When absent a default icon is used: fa fa-external-link in the vuet render mode, fa fa-share in
             the html render mode. An explicitly EMPTY value (icon="", or only spaces) renders the button text
-            alone, with no icon element, in both modes.</xs:documentation></xs:annotation></xs:attribute>
+            alone, with no icon element, in both modes. In vuet, can use the ${} syntax to insert values from
+            the context.</xs:documentation></xs:annotation></xs:attribute>
         <xs:attribute name="tooltip" type="xs:string"><xs:annotation><xs:documentation>Hover tooltip for the
             dialog's button, also used as the button's accessible name (aria-label) - needed for an icon-only
             button (button-text=" "). The button's data-toggle is taken by the modal, so it renders the
@@ -895,7 +896,8 @@ along with this software (see the LICENSE.md file). If not, see
         <xs:attribute name="icon" type="xs:string"><xs:annotation><xs:documentation>Icon class for the dialog's
             button. When absent a default icon is used: glyphicon glyphicon-share in the vuet render mode, fa fa-share in
             the html render mode. An explicitly EMPTY value (icon="", or only spaces) renders the button text
-            alone, with no icon element, in both modes.</xs:documentation></xs:annotation></xs:attribute>
+            alone, with no icon element, in both modes. In vuet, can use the ${} syntax to insert values from
+            the context.</xs:documentation></xs:annotation></xs:attribute>
         <xs:attribute name="tooltip" type="xs:string"><xs:annotation><xs:documentation>Hover tooltip for the
             dialog's button, also used as the button's accessible name (aria-label) - needed for an icon-only
             button (button-text=""). As on container-dialog: the button's data-toggle is taken by the modal, so it
@@ -936,7 +938,9 @@ along with this software (see the LICENSE.md file). If not, see
             </xs:documentation></xs:annotation>
         </xs:attribute>
         <xs:attribute name="icon" type="xs:string"><xs:annotation>
-            <xs:documentation>Icon name, actually an icon style used in an 'i' element in HTML output.</xs:documentation></xs:annotation></xs:attribute>
+            <xs:documentation>Icon name, actually an icon style used in an 'i' element in HTML output. When absent
+                the theme's icon for the link text is used, if it has one. In a vuet hidden-form link an explicitly EMPTY
+                value (icon="") renders no icon, and the ${} syntax can insert values from the context.</xs:documentation></xs:annotation></xs:attribute>
         <xs:attribute name="badge" type="xs:string"><xs:annotation>
             <xs:documentation>Text to put in a badge on the right side</xs:documentation></xs:annotation></xs:attribute>
         <xs:attribute name="tooltip" type="xs:string"/>
